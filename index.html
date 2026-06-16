@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Exam Prep Agent</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <div class="logo">
+                    <h2>📚 ExamPrep</h2>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-page="profile">
+                    <span class="icon">👤</span>
+                    <span>Profile</span>
+                </button>
+                <button class="nav-btn" data-page="dashboard">
+                    <span class="icon">🏠</span>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-page="planner">
+                    <span class="icon">🗓️</span>
+                    <span>Study Planner</span>
+                </button>
+                <button class="nav-btn" data-page="teach">
+                    <span class="icon">🎓</span>
+                    <span>Teaching Agent</span>
+                </button>
+                <button class="nav-btn" data-page="assessment">
+                    <span class="icon">❓</span>
+                    <span>Assessments</span>
+                </button>
+                <button class="nav-btn" data-page="learningpaths">
+                    <span class="icon">🧭</span>
+                    <span>Learning Paths</span>
+                </button>
+                <button class="nav-btn" data-page="analysis">
+                    <span class="icon">📊</span>
+                    <span>Analytics</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-row">
+                    <div>
+                        <h1 id="page-title">Student Profile</h1>
+                        <p class="header-subtitle">Set up your exam plan and begin an adaptive study journey.</p>
+                    </div>
+                    <div class="header-meta">
+                        <div class="progress-info">
+                            <span>Syllabus Completion: <strong id="completion-pct">0%</strong></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                
+                <!-- 1. Student Profile Page -->
+                <div id="profile" class="page">
+                    <div class="card form-card">
+                        <h2>Create Your Study Profile</h2>
+                        <p class="section-note">Build a plan that fits your exam, time, and subject strengths.</p>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label for="studentName">Student Name</label>
+                                <input type="text" id="studentName" placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="examName">Exam Name</label>
+                                <select id="examName" required>
+                                    <option value="">Select an exam</option>
+                                    <option value="GATE CSE">GATE CSE</option>
+                                    <option value="JEE Main">JEE Main</option>
+                                    <option value="NEET">NEET</option>
+                                    <option value="CAT">CAT</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="daysRemaining">Days Remaining</label>
+                                    <input type="number" id="daysRemaining" placeholder="30" min="1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dailyHours">Daily Study Hours</label>
+                                    <input type="number" id="dailyHours" placeholder="4" min="1" max="12" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="strongSubjects">Strong Subjects</label>
+                                    <input type="text" id="strongSubjects" placeholder="e.g., Mathematics, Data Structures">
+                                </div>
+                                <div class="form-group">
+                                    <label for="weakSubjects">Weak Subjects</label>
+                                    <input type="text" id="weakSubjects" placeholder="e.g., Networking, OS">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-large">Generate Study Plan</button>
+                        </form>
+                    </div>
+
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <h3>📋 How it Works</h3>
+                            <p>Complete your profile, and the planner will create a study roadmap designed for your exam and subjects.</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>🎯 Adaptive Learning</h3>
+                            <p>Performance insights reshape your study plan automatically, prioritizing weak areas and revision.</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>💡 Teaching Agent</h3>
+                            <p>Ask questions from any subject. The agent will help explain concepts, show examples, and guide your learning path.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="dashboard" class="page" style="display: none;">
+                    <div class="dashboard-grid">
+                        <div class="card welcome-card">
+                            <div class="card-title">Welcome back, <span id="studentNameDisplay">Learner</span></div>
+                            <div id="studentExamDisplay" class="card-subtitle">Review your plan and keep progress moving.</div>
+                            <div class="dashboard-actions">
+                                <button class="btn btn-primary" onclick="changePage('planner')">Open Planner</button>
+                            </div>
+                        </div>
+
+                        <div class="card task-card">
+                            <div class="card-title">Today's Tasks</div>
+                            <ul id="todayTasks" class="task-list">
+                                <li>Start Week 1 concepts</li>
+                                <li>Complete one practice exercise</li>
+                                <li>Ask the Teaching Agent if needed</li>
+                            </ul>
+                        </div>
+
+                        <div class="card assessment-card">
+                            <div class="card-title">Upcoming Assessment</div>
+                            <div id="upcomingAssessment" class="assessment-summary">
+                                <strong>Next: Weekly assessment</strong>
+                                <p>Scheduled for this Saturday. Focus on topics from the current week.</p>
+                            </div>
+                        </div>
+
+                        <div class="card progress-card">
+                            <div class="card-title">Study Progress</div>
+                            <div class="progress-stat">
+                                <span id="progressHours">0</span>
+                                <small>hours planned</small>
+                            </div>
+                            <div class="progress-mini-card">
+                                <span>Completion</span>
+                                <strong id="dashboardCompletion">0%</strong>
+                            </div>
+                        </div>
+
+                        <div class="card weak-card">
+                            <div class="card-title">Weak Topics</div>
+                            <ul id="dashboardWeakTopics" class="topic-list">
+                                <li>No weak topics detected yet. Keep practicing to stay strong.</li>
+                            </ul>
+                        </div>
+
+                        <div class="card streak-card">
+                            <div class="card-title">Current Study Streak</div>
+                            <div class="streak-value" id="dashboardStreak">0 days</div>
+                            <p>Maintain consistent progress for better retention.</p>
+                        </div>
+
+                        <div class="card schedule-card">
+                            <div class="card-title">Schedule Preview</div>
+                            <div id="dashboardSchedulePreview" class="schedule-preview-list">
+                                <p>Review your upcoming topics and assessments in the weekly plan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="planner" class="page" style="display: none;">
+                    <div class="page-section">
+                        <div class="section-title-block">
+                            <h2>Study Planner</h2>
+                            <p>Track weekly learning goals and assessment checkpoints in a clean timeline.</p>
+                        </div>
+
+                        <div class="planner-controls card">
+                            <div class="planner-inputs">
+                                <div class="input-group">
+                                    <label>Difficulty Level</label>
+                                    <select id="difficultyLevel">
+                                        <option value="beginner">Beginner</option>
+                                        <option value="intermediate" selected>Intermediate</option>
+                                        <option value="advanced">Advanced</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label>Learning Pace</label>
+                                    <select id="learningPace">
+                                        <option value="slow">Slow & Thorough</option>
+                                        <option value="moderate" selected>Moderate</option>
+                                        <option value="fast">Fast Track</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary" onclick="optimizeStudyPlan()">Optimize Study Plan</button>
+                            </div>
+                        </div>
+
+                        <div id="plannerAnalysis" class="planner-analysis card">
+                            <!-- Generated dynamically -->
+                        </div>
+
+                        <div id="timeline" class="timeline-list">
+                            <!-- Generated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Teaching Agent Section -->
+                <div id="teach" class="page" style="display: none;">
+                    <div class="teach-layout">
+                        <aside class="teach-sidebar card">
+                            <h3>Suggested Topics</h3>
+                            <div class="topic-buttons">
+                                <button class="topic-btn" onclick="showLearningPath('physics')">🔬 Physics</button>
+                                <button class="topic-btn" onclick="showLearningPath('chemistry')">⚗️ Chemistry</button>
+                                <button class="topic-btn" onclick="showLearningPath('math')">📐 Mathematics</button>
+                                <button class="topic-btn" onclick="showLearningPath('biology')">🧬 Biology</button>
+                                <button class="topic-btn" onclick="showLearningPath('history')">📚 History</button>
+                                <button class="topic-btn" onclick="showLearningPath('cs')">💻 Computer Science</button>
+                            </div>
+                        </aside>
+
+                        <section class="teach-chat card">
+                            <div class="chat-header">
+                                <h3>Teaching Agent</h3>
+                                <p>Ask a question and get a step-by-step explanation.</p>
+                            </div>
+                            <div id="chatMessages" class="chat-messages">
+                                <div class="message bot-message">
+                                    <div class="message-content">Hi! I'm your Teaching Agent. I can explain any concept from your curriculum. Ask me about Physics, Chemistry, Math, Biology, History, or any subject!</div>
+                                </div>
+                            </div>
+                            <div class="chat-input-area">
+                                <input type="text" id="questionInput" placeholder="Ask any question..." class="chat-input">
+                                <button onclick="sendQuestion()" class="btn btn-primary">Send</button>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <div id="learningpaths" class="page" style="display: none;">
+                    <div class="learningpaths-layout">
+                        <aside class="path-sidebar card">
+                            <h3>Learning Path Topics</h3>
+                            <div class="path-buttons">
+                                <button class="topic-btn" onclick="showLearningPath('physics')">Physics Path</button>
+                                <button class="topic-btn" onclick="showLearningPath('chemistry')">Chemistry Path</button>
+                                <button class="topic-btn" onclick="showLearningPath('math')">Mathematics Path</button>
+                                <button class="topic-btn" onclick="showLearningPath('biology')">Biology Path</button>
+                                <button class="topic-btn" onclick="showLearningPath('history')">History Path</button>
+                                <button class="topic-btn" onclick="showLearningPath('cs')">Computer Science Path</button>
+                            </div>
+                        </aside>
+
+                        <section class="path-display card">
+                            <div class="path-header">
+                                <h3 id="pathTitle">Learning Path</h3>
+                            </div>
+                            <div id="pathContent" class="path-roadmap">
+                                <p class="path-note">Select a subject to view the learning sequence.</p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- 4. Assessment Section -->
+                <div id="assessment" class="page" style="display: none;">
+                    <div class="assessment-header">
+                        <h2>Take an Assessment</h2>
+                        <p>Answer the following 5 questions to test your knowledge</p>
+                    </div>
+
+                    <div id="quizContainer" class="quiz-container">
+                        <!-- Generated dynamically -->
+                    </div>
+
+                    <div class="assessment-actions">
+                        <button class="btn btn-primary" onclick="generateQuiz()">Generate New Quiz</button>
+                        <button class="btn btn-success" onclick="submitQuiz()">Submit Quiz</button>
+                    </div>
+                </div>
+
+                <!-- 5. Performance Dashboard & Analytics -->
+                <div id="analysis" class="page" style="display: none;">
+                    <div class="analysis-container">
+                        <div class="score-card">
+                            <h2>Overall Performance</h2>
+                            <div class="score-display">
+                                <div class="score-number" id="quizScore">0%</div>
+                                <p class="score-label">Average Score</p>
+                            </div>
+                        </div>
+
+                        <div class="card subject-progress-card">
+                            <h3>📊 Subject-Wise Progress</h3>
+                            <div id="subjectProgress" class="subject-progress-list">
+                                <!-- Generated dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="card stats-card">
+                            <h3>Assessment Statistics</h3>
+                            <div class="stat-item">
+                                <span class="stat-name">Total Assessments:</span>
+                                <span class="stat-val" id="totalAssessments">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-name">Assessments Passed:</span>
+                                <span class="stat-val" id="assessmentsPassed">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-name">Current Streak:</span>
+                                <span class="stat-val" id="currentStreak">0 days</span>
+                            </div>
+                        </div>
+
+                        <div class="card weaknesses-card">
+                            <h3>🎯 Areas for Improvement</h3>
+                            <div id="weaknessList" class="weakness-list">
+                                <!-- Generated dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="card strengths-card">
+                            <h3>⭐ Your Strengths</h3>
+                            <div id="strengthsList" class="strengths-list">
+                                <!-- Generated dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="card weekly-trends-card">
+                            <h3>📈 Weekly Performance Trend</h3>
+                            <div id="trendChart" class="trend-chart">
+                                <!-- Generated dynamically -->
+                            </div>
+                        </div>
+
+                        <div id="adaptiveNotification" class="card adaptive-card" style="display: none;">
+                            <div class="notification-header">
+                                <h3>🔄 PLAN UPDATED</h3>
+                            </div>
+                            <div class="notification-content">
+                                <div class="reason">
+                                    <h4>Reason:</h4>
+                                    <p id="updateReason">Low performance detected</p>
+                                </div>
+                                <div class="changes">
+                                    <h4>Changes Made:</h4>
+                                    <ul id="changesList">
+                                        <li>✓ Added revision sessions</li>
+                                        <li>✓ Adjusted learning pace</li>
+                                        <li>✓ Scheduled extra practice</li>
+                                        <li>✓ Scheduled focused re-test</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="changePage('dashboard')">View Updated Schedule</button>
+                        </div>
+
+                        <div class="assessment-actions">
+                            <button class="btn btn-secondary" onclick="changePage('teach')">Ask Teaching Agent</button>
+                            <button class="btn btn-primary" onclick="changePage('assessment')">Take Another Assessment</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
